@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: booknow_ethiopia
+      POSTGRES_USER: booknow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in root .env}
+    ports: ["5432:5432"]
+    volumes: [booknow_pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booknow -d booknow_ethiopia"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://booknow:${POSTGRES_PASSWORD}@db:5432/booknow_ethiopia?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in root .env}
+      JWT_ACCESS_TTL: 15m
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+    ports: ["4000:4000"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  booknow_pgdata:

@@ -1,0 +1,15 @@
+node_modules
+.pnpm-store
+.env
+.env.*
+!.env.example
+backend/.env
+!.env.example
+dist
+build
+.expo
+coverage
+*.log
+.DS_Store
+android/.gradle
+android/app/build
