@@ -1,0 +1,25 @@
+name: Import BookNow source archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract uploaded project archive
+        run: |
+          test -f BookNow_Ethiopia_Repo_Ready_Package.zip
+          mkdir -p /tmp/booknow-import
+          unzip -q BookNow_Ethiopia_Repo_Ready_Package.zip -d /tmp/booknow-import
+          cp -R /tmp/booknow-import/booknow-ethiopia/. .
+          rm -f BookNow_Ethiopia_Repo_Ready_Package.zip
+          rm -rf /tmp/booknow-import
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import BookNow Ethiopia source" || echo "No changes to commit"
+          git push

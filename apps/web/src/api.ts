@@ -1,0 +1,2 @@
+const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:4000/api/v1';
+export async function request<T>(path:string,options:RequestInit={},token?:string):Promise<T>{const res=await fetch(`${API}${path}`,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`} :{}),...options.headers}});const data=await res.json().catch(()=>({message:'Invalid server response'}));if(!res.ok)throw new Error(data.message||`Request failed (${res.status})`);return data as T;}
