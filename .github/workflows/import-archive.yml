@@ -27,6 +27,7 @@ jobs:
           fi
           rm -f "$ARCHIVE"
           rm -rf /tmp/booknow-import
+          rm -rf .github/workflows/ci.yml
 
       - name: Commit extracted project
         run: |
