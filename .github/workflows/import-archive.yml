@@ -5,8 +5,7 @@ on:
 
 permissions:
   contents: write
-  workflows: write
-  
+
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -29,7 +28,6 @@ jobs:
           rm -f "$ARCHIVE"
           rm -rf /tmp/booknow-import
           rm -rf .github/workflows/ci.yml .github/workflows/import-archive.yml
-          
 
       - name: Commit extracted project
         run: |
